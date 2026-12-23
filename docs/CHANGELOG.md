@@ -6,6 +6,7 @@
 </tr>
 <tr>
 <td>
+<a href="#24.24.0-0">24.24.0-0</a><br/>
 <a href="#24.22.1-0">24.22.1-0</a><br/>
 <a href="#24.22.0-0">24.22.0-0</a><br/>
 <a href="#24.21.0-0">24.21.0-0</a><br/>
@@ -41,8 +42,17 @@
 </tr>
 </table>
 
+<a id="24.24.0-0"></a>
+## 2026-12-23, Version 24.24.0-0 (Current)
+
+- Rebase onto the official Node.js `v24.24.0` security release, which also
+  carries the `v24.22.3` security fixes. Every runtime patch applied cleanly;
+  only the test status list, the README and the upstream CI removal needed
+  manual resolution (upstream dropped the `[$asan==on]` block and edited
+  workflows this fork deletes).
+
 <a id="24.22.1-0"></a>
-## 2026-10-22, Version 24.22.1-0 (Current)
+## 2026-10-22, Version 24.22.1-0
 
 - Move off the 24.22.0 release-proposal snapshot to the official Node.js
   `v24.22.1` security release

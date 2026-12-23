@@ -16,7 +16,7 @@ series itself.
 Co-authored-by: Jaime Bernardo <jaime@janeasystems.com>
 Co-authored-by: Andre Staltz <andre@staltz.com>
 ---
- test/parallel/parallel.status                 | 1519 +++++++++++++++++
+ test/parallel/parallel.status                 | 1520 +++++++++++++++++
  test/parallel/test-crypto-x509.js             |   55 +-
  test/parallel/test-dgram-bind-fd.js           |    2 +-
  test/parallel/test-dgram-membership.js        |   10 +-
@@ -56,13 +56,13 @@ Co-authored-by: Andre Staltz <andre@staltz.com>
  test/sequential/sequential.status             |  132 ++
  test/sequential/test-async-wrap-getasyncid.js |   15 +-
  test/sequential/test-fs-watch.js              |    4 +
- 40 files changed, 1876 insertions(+), 72 deletions(-)
+ 40 files changed, 1877 insertions(+), 72 deletions(-)
 
 diff --git a/test/parallel/parallel.status b/test/parallel/parallel.status
-index d13efc8ac1..61a2c70d1f 100644
+index 38581a1e40..b6813c3343 100644
 --- a/test/parallel/parallel.status
 +++ b/test/parallel/parallel.status
-@@ -160,6 +160,1525 @@ test-tls-set-default-ca-certificates-append-fetch: SKIP
+@@ -151,6 +151,1526 @@ test-tls-set-default-ca-certificates-append-fetch: SKIP
  test-tls-set-default-ca-certificates-reset-fetch: SKIP
  test-inspector-invalid-protocol: SKIP
  
@@ -1585,9 +1585,10 @@ index d13efc8ac1..61a2c70d1f 100644
 +#
 +test-https-client-renegotiation-limit: PASS, FLAKY
 +test-https-selfsigned-no-keycertsign-no-crash: PASS, FLAKY
- [$asan==on]
- # https://github.com/nodejs/node/issues/39655
- test-cluster-primary-error: PASS, FLAKY
++
+ [$arch==loong64]
+ # https://github.com/nodejs/node/issues/51662
+ test-http-correct-hostname: SKIP
 diff --git a/test/parallel/test-crypto-x509.js b/test/parallel/test-crypto-x509.js
 index 8e8ae2773d..b02fe84c48 100644
 --- a/test/parallel/test-crypto-x509.js
@@ -1840,7 +1841,7 @@ index e35ad87363..fef94c8620 100644
  function recurse() {
    fs.readdirSync('.');
 diff --git a/test/parallel/test-fs-readdir-ucs2.js b/test/parallel/test-fs-readdir-ucs2.js
-index 264858ec6a..91442eb506 100644
+index b541ecd32f..c05ebe9bc0 100644
 --- a/test/parallel/test-fs-readdir-ucs2.js
 +++ b/test/parallel/test-fs-readdir-ucs2.js
 @@ -1,7 +1,7 @@
@@ -2353,10 +2354,10 @@ index ee5f54fd90..cad9dc5e90 100644
      fixtures.path('sqlite', 'backup-last-request.mjs'),
      nextDb(),
 diff --git a/test/parallel/test-watch-mode-files_watcher.mjs b/test/parallel/test-watch-mode-files_watcher.mjs
-index e1595350cd..f5d84f7480 100644
+index 10e078286e..9c4ec8787d 100644
 --- a/test/parallel/test-watch-mode-files_watcher.mjs
 +++ b/test/parallel/test-watch-mode-files_watcher.mjs
-@@ -199,6 +199,8 @@ describe('watch mode file watcher', () => {
+@@ -228,6 +228,8 @@ describe('watch mode file watcher', () => {
         assert.deepStrictEqual(watcher.watchedPaths, []);
       });
  
@@ -2365,17 +2366,17 @@ index e1595350cd..f5d84f7480 100644
    it('should watch files from subprocess IPC events', async () => {
      const file = fixtures.path('watch-mode/ipc.js');
      const child = spawn(process.execPath, [file], { stdio: ['pipe', 'pipe', 'pipe', 'ipc'], encoding: 'utf8' });
-@@ -210,4 +212,5 @@ describe('watch mode file watcher', () => {
+@@ -241,4 +243,5 @@ describe('watch mode file watcher', () => {
      }
      assert.deepStrictEqual(watcher.watchedPaths, expected);
    });
 +  */
  });
 diff --git a/test/sequential/sequential.status b/test/sequential/sequential.status
-index 6b5714500b..9041485ad6 100644
+index f155b67473..28f86e069c 100644
 --- a/test/sequential/sequential.status
 +++ b/test/sequential/sequential.status
-@@ -43,6 +43,138 @@ test-perf-hooks: SKIP
+@@ -33,6 +33,138 @@ test-perf-hooks: SKIP
  # https://github.com/nodejs/node/issues/39683
  test-tls-psk-client: PASS, FLAKY
  
